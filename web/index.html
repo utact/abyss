@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>ABYSS · 심해 탐사</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <canvas id="sea" aria-label="수심에 따라 변하는 3D 해양 생태계"></canvas>
+      <header>
+        <strong>
+          <svg viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="18" />
+            <path d="M2 19Q10 12 20 19T38 19M4 25Q10 18 20 25T36 25M9 31Q13 27 20 31T31 33" />
+          </svg>
+          ABYSS
+        </strong>
+        <button id="book" aria-label="생물 도감" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 6Q8 3 2 5V19Q8 17 12 20Q16 17 22 19V5Q16 3 12 6V20" />
+          </svg>
+          생물 도감
+        </button>
+        <button
+          id="sound"
+          aria-controls="mixer"
+          aria-expanded="false"
+          title="소리 조절"
+          aria-label="소리 조절"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24"><path d="M2 11v2m5-6v10m5-14v18m5-14v10m5-6v2" /></svg>
+        </button>
+        <div id="mixer" hidden>
+          <div>
+            소리 조절
+            <button id="mute">전체 끄기</button>
+          </div>
+          <label>
+            배경 음악
+            <input type="range" value="65" />
+          </label>
+          <label>
+            물소리
+            <input type="range" value="46" />
+          </label>
+          <label>
+            고래 소리
+            <input type="range" value="80" />
+          </label>
+        </div>
+        <button id="cinema" aria-label="감상 모드" title="감상 모드 (H)">
+          <svg viewBox="0 0 24 24">
+            <path d="M2 12Q12 -2 22 12Q12 26 2 12Z" />
+            <circle cx="12" cy="12" r="3.3" />
+          </svg>
+        </button>
+        <button id="full" title="전체 화면" aria-label="전체 화면">
+          <svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15" /></svg>
+        </button>
+      </header>
+      <section>
+        <div>
+          <span id="meters">0</span>
+          m
+        </div>
+        <b id="zone">표해수층</b>
+      </section>
+      <nav aria-label="수심 선택"></nav>
+      <button id="tag">
+        <span>
+          <b id="animal"></b>
+          <i id="latin"></i>
+          <span id="caption"></span>
+        </span>
+        <em>+</em>
+      </button>
+      <footer>
+        <button id="auto">
+          <svg viewBox="0 0 24 24"><path d="M6 4L19 12L6 20Z" /></svg>
+          자동 하강
+        </button>
+        <div id="hintDive">스크롤하여 잠수하기</div>
+      </footer>
+      <button hidden id="restore" aria-label="감상 모드 종료">×</button>
+      <aside hidden aria-label="생물 관찰">
+        <button id="exit" aria-label="관찰 닫기">×</button>
+        <div id="profile"></div>
+        <div class="tools">
+          <button id="minus" aria-label="축소">−</button>
+          <button id="reset">시점 초기화</button>
+          <button id="plus" aria-label="확대">＋</button>
+        </div>
+      </aside>
+      <p id="hint">드래그하여 회전</p>
+      <dialog aria-labelledby="atlasTitle">
+        <div class="atlasHead">
+          <h2 id="atlasTitle">생물 도감</h2>
+          <span>관찰 지점 선택</span>
+          <button id="close" aria-label="닫기">×</button>
+        </div>
+        <article></article>
+      </dialog>
+      <div id="status">바다에 들어가는 중…</div>
+    </main>
+    <script type="module" src="entry.js"></script>
+  </body>
+</html>

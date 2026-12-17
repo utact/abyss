@@ -1,0 +1,23 @@
+# Local settings
+.DS_Store
+.env
+.env.*
+.vscode/
+
+# Dependencies and caches
+__pycache__/
+node_modules/
+
+# Archives
+/archive/
+
+# Temporary files
+/tmp/
+*.o
+*.tmp
+
+# Exports
+/ABYSS.html
+/film-build/
+*.mp4
+*.wav
